@@ -4,8 +4,17 @@ extends Node3D
 const GYRO_SENSITIVITY = 1.0
 const MOUSE_SENSITIVITY = 0.1
 
+@onready var flashlight: SpotLight3D = $Camera3D/Flashlight
+
+@export var defaultBatteryLife: float = 2.0
+var currentBatteryLife: float
+
 func _ready():
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+	
+	flashlight.hide()
+	
+	currentBatteryLife = defaultBatteryLife
 	
 	# In this example we only use the first connected joypad (id 0).
 	if 0 not in Input.get_connected_joypads():
@@ -29,12 +38,33 @@ func _process(delta):
 		
 	if Input.is_action_pressed("ui_cancel"):
 		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+		
+	if Input.is_action_just_pressed("Flashlight"):
+		toggle_flashlight(true)
+	elif Input.is_action_just_released("Flashlight"):
+		toggle_flashlight(false)
+		
+	if Input.is_action_pressed("Flashlight"):
+		currentBatteryLife -= delta
+		
+		if currentBatteryLife <= defaultBatteryLife * .66:
+			GameManager.update_battery_state(GameManager.BatteryState.MEDIUM)
+		
+		if currentBatteryLife <= defaultBatteryLife * .33:
+			GameManager.update_battery_state(GameManager.BatteryState.LOW)
+		
+		if currentBatteryLife <= 0:
+			GameManager.update_battery_state(GameManager.BatteryState.EMPTY)
+			toggle_flashlight(false)
+		
+		print("Current Battery Life:", currentBatteryLife)
 
 func _input(event: InputEvent):
 	if Input.is_joy_motion_sensors_calibrated(0):
 		return
 	elif event is InputEventMouseMotion:
 		mouse_move_object(event)
+	
 
 func calibrate_motion():
 	Input.start_joy_motion_sensors_calibration(0)
@@ -59,5 +89,10 @@ func mouse_move_object(event: InputEventMouseMotion):
 	
 	global_rotation_degrees.x = clamp(global_rotation_degrees.x + newY, -50, 25)
 	global_rotation_degrees.y = clamp(global_rotation_degrees.y + newX, -90, 90)
-
-	print(global_rotation_degrees)
+	
+func toggle_flashlight(toggle: bool):
+	if toggle and currentBatteryLife > 0:
+		flashlight.show()
+	else:
+		flashlight.hide()
+		

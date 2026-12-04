@@ -12,6 +12,8 @@ var spawnable_auto_claw = preload("res://Scenes/auto_claw.tscn")
 
 var spawnable_bomb = preload("res://Scenes/bomb.tscn")
 
+enum BatteryState {FULL, MEDIUM, LOW, EMPTY}
+
 func update_score(newScore: int):
 	score = newScore
 	game_ui.update_score_text(score)
@@ -40,3 +42,6 @@ func buy_bomb():
 	var bomb = spawnable_bomb.instantiate()
 	add_child(bomb)
 	bomb.position = player.global_position
+	
+func update_battery_state(state: BatteryState):
+	game_ui.update_battery_state(state)

@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://b87b0124hkkwd"]
 
 [ext_resource type="Script" uid="uid://pka3ubsr5shd" path="res://scripts/game_ui.gd" id="1_gek4i"]
+[ext_resource type="Texture2D" uid="uid://pa3aupuchlgv" path="res://Textures/battery_full.PNG" id="2_bw2rt"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_ftohb"]
 font_size = 72
@@ -36,6 +37,21 @@ text = "Buy Auto Claw (2)"
 layout_mode = 2
 disabled = true
 text = "Buy Bomb (3)"
+
+[node name="BatteryIcon" type="TextureRect" parent="." unique_id=718971049]
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -374.0
+offset_top = -284.0
+offset_right = 1674.0
+offset_bottom = 1764.0
+grow_horizontal = 0
+grow_vertical = 0
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("2_bw2rt")
 
 [connection signal="pressed" from="HBoxContainer/UpgradeSpeedButton" to="." method="_on_upgrade_speed_button_pressed"]
 [connection signal="pressed" from="HBoxContainer/BuyAutoClawButton" to="." method="_on_buy_auto_claw_button_pressed"]

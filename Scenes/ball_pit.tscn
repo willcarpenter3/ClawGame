@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://b5ea62iq5acyj"]
 
-[ext_resource type="Script" uid="uid://dyaravr8u2bqx" path="res://Scenes/motion_control.gd" id="1_1l24r"]
+[ext_resource type="Script" uid="uid://dyaravr8u2bqx" path="res://Scenes/camera_control.gd" id="1_1l24r"]
 [ext_resource type="ArrayMesh" uid="uid://fpvuv2acfguj" path="res://Meshes/Cube_001.res" id="1_k285w"]
 [ext_resource type="Script" uid="uid://cuuxg7npyie4a" path="res://scripts/spawner.gd" id="2_f75nb"]
 [ext_resource type="PackedScene" uid="uid://dktsjlimlps7n" path="res://Scenes/ball.tscn" id="3_f8k4u"]
@@ -98,10 +98,11 @@ script = ExtResource("1_1l24r")
 [node name="Camera3D" type="Camera3D" parent="CameraPivot" unique_id=1484485760]
 transform = Transform3D(1, 0, 0, 0, 0.7664482, 0.6423062, 0, -0.6423062, 0.7664482, 0.7713089, 0.24638557, 29.058134)
 
-[node name="SpotLight3D" type="SpotLight3D" parent="CameraPivot/Camera3D" unique_id=1492310177]
+[node name="Flashlight" type="SpotLight3D" parent="CameraPivot/Camera3D" unique_id=1492310177]
 light_energy = 16.0
 spot_range = 55.12594
-spot_angle = 25.3125
+spot_attenuation = 1.89
+spot_angle = 36.61715
 
 [connection signal="timeout" from="Spawner/Timer" to="Spawner" method="_on_timer_timeout"]
 [connection signal="body_shape_entered" from="Area3D" to="Area3D" method="_on_body_shape_entered"]
